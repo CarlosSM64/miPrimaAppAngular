@@ -1,0 +1,39 @@
+<h1>Crear Pelicula</h1>
+
+
+<form class="example-form" [formGroup]="form">
+  <mat-form-field class="example-full-width">
+    <mat-label>Nombre</mat-label>
+    <input matInput placeholder="Nombre">
+  </mat-form-field>
+
+  <mat-form-field class="example-full-width">
+    <mat-label>Poster</mat-label>
+    <input matInput placeholder="Poster">
+  </mat-form-field>
+
+  <mat-form-field>
+  <mat-label>Select</mat-label>
+  <mat-select>
+    @for (genero of listaGenero; track genero.idGenero) {
+        <mat-option [value]="genero.idGenero">{{ genero.nombre }}</mat-option>
+    }
+    </mat-select>
+    </mat-form-field>
+
+  <mat-form-field class="example-full-width">
+    <mat-label>Trailer</mat-label>
+    <input matInput placeholder="Poster">
+  </mat-form-field>
+
+  <mat-form-field class="example-full-width">
+    <mat-label>Descripcion</mat-label>
+    <input matInput placeholder="Descripcion">
+  </mat-form-field>
+
+  <div>
+      <button matButton="filled" (click)="guardar()">Guardar</button>
+      <button class="cancel" matButton="filled">Cancelar</button>
+    </div>
+</form>
+
