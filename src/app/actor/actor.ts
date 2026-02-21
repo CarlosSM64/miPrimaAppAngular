@@ -4,6 +4,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { IActor } from '../Interface/PeliculaInterface';
+import { RouterLink } from "@angular/router";
 
 
 const ELEMENT_DATA: IActor[] = [
@@ -15,7 +16,7 @@ const ELEMENT_DATA: IActor[] = [
 
 @Component({
   selector: 'app-actor',
-  imports: [MatButtonModule,MatFormFieldModule, MatInputModule, MatTableModule],
+  imports: [MatButtonModule, MatFormFieldModule, MatInputModule, MatTableModule, RouterLink],
   templateUrl: './actor.html',
   styleUrl: './actor.css',
 })

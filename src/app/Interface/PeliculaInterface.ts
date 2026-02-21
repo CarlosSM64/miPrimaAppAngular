@@ -37,3 +37,11 @@ export interface ICrearPeliculaResponse {
     idPelicula: number;
     mensaje?: string;
 }
+
+export interface IAsignacion {
+  id?: number;
+  peliculaId: number;
+  actorId: number;
+  peliculaNombre?: string;
+  actorNombre?: string;
+}

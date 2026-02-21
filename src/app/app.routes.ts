@@ -8,9 +8,11 @@ import { Hija } from './persona/hija/hija';
 import { Pelicula } from './listadopelicula/pelicula/pelicula';
 import { Genero } from './genero/genero';
 import { Actor } from './actor/actor';
+
 import { CrearGenero } from './genero/crear-genero/crear-genero';
 import { EditarGenero } from './genero/editar-genero/editar-genero';
 import { Crearpelicula } from './listadopelicula/crearpelicula/crearpelicula';
+import { Asignaractor } from './actor/asignaractor/asignaractor';
 
 export const routes: Routes = [
     { path:'', redirectTo: '/inicio' , pathMatch: 'full' },
@@ -20,6 +22,7 @@ export const routes: Routes = [
     { path:'crearGenero', component: CrearGenero },
     { path:'editarGenero/:id', component: EditarGenero },
     { path:'actor', component: Actor },
+    { path:'asignaractor', component: Asignaractor},
     { path:'crearpelicula', component: Crearpelicula},
     { path:'estudiante', component: Persona},
     { path:'editarEstudiante/:id', component: EditarPersona },

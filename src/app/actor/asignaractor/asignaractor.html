@@ -1,0 +1,48 @@
+<div class="asignar-container">
+  <h2>Asignar actor a película</h2>
+
+  <form #f="ngForm" (ngSubmit)="guardar(f)">
+    <div class="form-row">
+      <label>Película</label>
+      <select name="pelicula" [(ngModel)]="model.peliculaId" required>
+        <option [ngValue]="null">-- seleccione --</option>
+        <option *ngFor="let p of peliculas" [value]="p.id">{{p.nombre}}</option>
+      </select>
+      <div class="error" *ngIf="f.submitted && !model.peliculaId">Seleccione una película.</div>
+    </div>
+
+    <div class="form-row">
+      <label>Actor</label>
+      <select name="actor" [(ngModel)]="model.actorId" required>
+        <option [ngValue]="null">-- seleccione --</option>
+        <option *ngFor="let a of actores" [value]="a.id">{{a.nombre}}</option>
+      </select>
+      <div class="error" *ngIf="f.submitted && !model.actorId">Seleccione un actor.</div>
+    </div>
+
+    <div class="form-row">
+      <button type="submit">Guardar asignación</button>
+    </div>
+  </form>
+
+  <h3>Asignaciones realizadas</h3>
+  <table class="tabla">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Película</th>
+        <th>Actor</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let a of asignaciones">
+        <td>{{a.id}}</td>
+        <td>{{a.peliculaNombre}}</td>
+        <td>{{a.actorNombre}}</td>
+      </tr>
+      <tr *ngIf="asignaciones.length === 0">
+        <td colspan="3">No hay asignaciones.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
